@@ -61,7 +61,7 @@
                                     MoveCameraConditions="RightMouseButtonPressed, ControlKey"
                                     ZoomMode="MousePosition"
                                     RotateAroundMousePosition="True"
-                                    ShowRotationCenterMarker="True"
+                                    Show3DRotationCenterMarker="True"
                                     CameraSmoothing="Normal" TargetCamera="{Binding ElementName=Camera1}" 
                                     EventsSourceElement="{Binding ElementName=ViewportBorder}"/>
 

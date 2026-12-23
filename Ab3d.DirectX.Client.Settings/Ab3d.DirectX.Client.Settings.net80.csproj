@@ -5,9 +5,9 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>Ab3d.DirectX.Client.Settings</AssemblyName>
     <RootNamespace>Ab3d.DirectX.Client.Settings</RootNamespace>
-    <Version>7.2.9484</Version>
-    <AssemblyVersion>7.2.9484.2080</AssemblyVersion>
-    <FileVersion>7.2.9484.2080</FileVersion>
+    <Version>7.3.9851</Version>
+    <AssemblyVersion>7.3.9851.2080</AssemblyVersion>
+    <FileVersion>7.3.9851.2080</FileVersion>
     <DefineConstants>SHARPDX</DefineConstants>
   </PropertyGroup>
 
@@ -32,8 +32,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Ab3d.DXEngine" Version="7.2.9484" />
-    <PackageReference Include="Ab3d.DXEngine.Wpf" Version="7.2.9484" />   
+    <PackageReference Include="Ab3d.DXEngine" Version="7.3.9851" />
+    <PackageReference Include="Ab3d.DXEngine.Wpf" Version="7.3.9851" />   
     <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
     <PackageReference Include="SharpDX.Mathematics" Version="4.2.0" />
 

@@ -57,7 +57,7 @@
                 <MenuItem Name="ShowWpfPreviewMenuItem" Header="Show WPF preview" Click="ShowWpfPreviewMenuItem_OnClick"/>
                 <MenuItem Name="SaveToBitmapMenuItem" Header="Save frame to bitmap" Click="SaveToBitmapMenuItem_OnClick"/>
                 <MenuItem Name="StartStopCameraRotationMenuItem" Header="Toggle camera rotation" Click="StartStopCameraRotationMenuItem_OnClick"/>
-                <MenuItem Name="CaptureFrameMenuItem" Header="Capture next frame in VS" Click="CaptureFrameMenuItem_OnClick"/>
+                <MenuItem Name="CaptureFrameMenuItem" Header="Capture next frame" Click="CaptureFrameMenuItem_OnClick"/>
 
                 <Separator />
                 <MenuItem Name="StartPerformanceAnalyzerMenuItem" Header="Start PerformanceAnalyzer" Click="StartPerformanceAnalyzerMenuItem_OnClick" />

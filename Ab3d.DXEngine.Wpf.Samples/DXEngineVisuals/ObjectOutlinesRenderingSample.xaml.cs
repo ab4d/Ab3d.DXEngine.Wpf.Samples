@@ -28,7 +28,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
 
         private DisposeList _disposables;
 
-        private SoberEdgeDetectionPostProcess _edgeDetectionPostProcess;
+        private SobelEdgeDetectionPostProcess _edgeDetectionPostProcess;
         private SolidColorEffect _blackOutlineEffect;
         private RenderObjectsRenderingStep _renderObjectOutlinesRenderingStep;
         private DepthStencilView _savedDepthStencilView;
@@ -291,7 +291,7 @@ If the rendered scene has many 3D objects, then this algorithm is the fastest be
         {
             if (_edgeDetectionPostProcess == null)
             {
-                _edgeDetectionPostProcess = new Ab3d.DirectX.PostProcessing.SoberEdgeDetectionPostProcess
+                _edgeDetectionPostProcess = new Ab3d.DirectX.PostProcessing.SobelEdgeDetectionPostProcess
                 {
                     // EdgeThreshold defines how big the color difference need to be to show na edge.
                     // 0.5f requires quite big change and this is ok because we already show edge lines

@@ -700,7 +700,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineHitTesting
 
         private void UpdateSelectedVertex(int hitVertexIndex)
         {
-            if (_selectedVertexIndex == hitVertexIndex) // Selecting the same vertex
+            if (_selectedVertexIndex == hitVertexIndex || _pointCloudPositions == null) // Selecting the same vertex
                 return;
 
             // Reset the previously selected instance

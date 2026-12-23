@@ -70,7 +70,7 @@
         <ab3d:MouseCameraController Name="MouseCameraController1"
                                     RotateCameraConditions="LeftMouseButtonPressed"
                                     MoveCameraConditions="LeftMouseButtonPressed, ControlKey"
-                                    ShowRotationCenterMarker="True"
+                                    Show3DRotationCenterMarker="True"
                                     RotateAroundMousePosition="True"
                                     EventsSourceElement="{Binding ElementName=ViewportBorder}"
                                     CameraSmoothing="Normal" TargetCamera="{Binding ElementName=Camera1}"/>

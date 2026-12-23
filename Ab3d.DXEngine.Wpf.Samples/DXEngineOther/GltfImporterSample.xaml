@@ -58,6 +58,6 @@
             </StackPanel>
         </Border>
 
-        <TextBlock FontWeight="Bold" FontSize="20" Foreground="Silver" Margin="10" VerticalAlignment="Top" HorizontalAlignment="Left" Text="Importing 3D models from glTF 2 files"/>
+        <TextBlock FontWeight="Bold" FontSize="20" Foreground="#333" Margin="10" VerticalAlignment="Top" HorizontalAlignment="Left" Text="Importing 3D models from glTF 2 files"/>
     </Grid>
 </Page>

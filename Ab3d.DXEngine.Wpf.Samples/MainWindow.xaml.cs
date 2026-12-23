@@ -1,4 +1,10 @@
-﻿using System;
+﻿using Ab3d.DirectX;
+using Ab3d.DirectX.Client.Diagnostics;
+using Ab3d.DirectX.Client.Settings;
+using Ab3d.DirectX.Common;
+using Ab3d.DirectX.Controls;
+using Ab3d.DXEngine.Wpf.Samples.DXEngineOther;
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
@@ -9,11 +15,6 @@ using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Threading;
-using Ab3d.DirectX;
-using Ab3d.DirectX.Client.Diagnostics;
-using Ab3d.DirectX.Client.Settings;
-using Ab3d.DirectX.Common;
-using Ab3d.DirectX.Controls;
 
 namespace Ab3d.DXEngine.Wpf.Samples
 {
@@ -152,7 +153,8 @@ namespace Ab3d.DXEngine.Wpf.Samples
                 string savedStartupPage = _startupPage;
                 _startupPage = null;
 
-                SelectItem(savedStartupPage);
+                var samplePageElement = GetSampleXmlElement(savedStartupPage);
+                SampleList.SelectedItem = samplePageElement;
             }
             else
             {
@@ -547,6 +549,20 @@ namespace Ab3d.DXEngine.Wpf.Samples
             }
         }
 
+        private System.Xml.XmlElement GetSampleXmlElement(string pageName)
+        {
+            if (string.IsNullOrEmpty(pageName))
+            {
+                SampleList.SelectedItem = null;
+                return null;
+            }
+
+            var supportPageElement = SampleList.Items.OfType<System.Xml.XmlElement>()
+                                               .First(x => x.Attributes["Page"] != null && x.Attributes["Page"].Value == pageName);
+
+            return supportPageElement;
+        }
+
         private void SelectItem(string pageName)
         {
             var disposableSample = _currentSampleInstance as IDisposable;
@@ -563,19 +579,10 @@ namespace Ab3d.DXEngine.Wpf.Samples
 
             _currentSampleInstance = null;
 
-
-            if (string.IsNullOrEmpty(pageName))
-            {
-                SampleList.SelectedItem = null;
-                return;
-            }
-
-            var supportPageElement = SampleList.Items.OfType<System.Xml.XmlElement>()
-                                                     .First(x => x.Attributes["Page"] != null && x.Attributes["Page"].Value == pageName);
-
-            SampleList.SelectedItem = supportPageElement;
-
-            SampleList.ScrollIntoView(supportPageElement);
+#if !NET8_0_OR_GREATER
+            if (pageName == "DXEngineOther/IfcImporterSample.xaml")
+                pageName = "DXEngineOther/IfcImporterNetFrameworkInfoPage.xaml";
+#endif
 
 
             // Create an instance of the selected sample

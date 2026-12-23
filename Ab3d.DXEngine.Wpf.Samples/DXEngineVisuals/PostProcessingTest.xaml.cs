@@ -28,7 +28,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
         private SimpleBlurPostProcess _simpleBlurVerticalBlurPostProcess;
         private ExpandPostProcess _expandHorizontalPostProcess;
         private ExpandPostProcess _expandVerticalPostProcess;
-        private SoberEdgeDetectionPostProcess _edgeDetectionPostProcess;
+        private SobelEdgeDetectionPostProcess _edgeDetectionPostProcess;
         private GammaCorrectionPostProcess _gammaCorrectionPostProcess;
         private ColorOverlayPostProcess _colorOverlayPostProcess;
 
@@ -142,7 +142,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
 
             if (EdgeDetectionCheckBox.IsChecked ?? false)
             {
-                _edgeDetectionPostProcess = new Ab3d.DirectX.PostProcessing.SoberEdgeDetectionPostProcess();
+                _edgeDetectionPostProcess = new Ab3d.DirectX.PostProcessing.SobelEdgeDetectionPostProcess();
 
                 UpdateEdgeDetectionParameters();
 

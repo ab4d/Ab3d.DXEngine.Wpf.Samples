@@ -21,8 +21,8 @@ Both Ab3d.DXEngine and Ab3d.PowerToys are commercial libraries. You can start a 
 The Ab3d.DXEngine.Wpf.Samples repository contains the following Visual Studio solutions:
 * Ab3d.DXEngine WPF Samples net48.sln (for .Net Framework 4.8; uses Ab3d.DXEngine v7 and requires SharpDX library)
 * Ab3d.DXEngine WPF Samples net8.sln (for .Net 8; uses Ab3d.DXEngine v7 and requires SharpDX library)
-* Ab3d.DXEngine WPF Samples net10.sln (for .Net 10; uses Ab3d.DXEngine v7 and requires SharpDX library)
-* Ab3d.DXEngine WPF Samples net10.0 no SharpDX.sln (for .Net 10; uses Ab3d.DXEngine v8 and does not require SharpDX library)
+* Ab3d.DXEngine WPF Samples net11.sln (for .Net 11; uses Ab3d.DXEngine v7 and requires SharpDX library)
+* Ab3d.DXEngine WPF Samples net11.0 no SharpDX.sln (for .Net 11; uses Ab3d.DXEngine v8 and does not require SharpDX library)
 
 ## Dependencies
 
@@ -30,6 +30,7 @@ The projects uses the following dependencies:
 * Ab3d.DXEngine - Core Ab3d.DXEngine assembly - https://www.nuget.org/packages/Ab3d.DXEngine
 * Ab3d.DXEngine.Wpf - WPF support for Ab3d.DXEngine - https://www.nuget.org/packages/Ab3d.DXEngine.Wpf
 * Ab3d.DXEngine.glTF - glTF importer for DXEngine - https://www.nuget.org/packages/Ab3d.DXEngine.glTF
+* Ab3d.DXEngine.IfcLite - IFC importer for DXEngine - https://www.nuget.org/packages/Ab3d.DXEngine.IfcLite
 * Ab3d.PowerToys - The ultimate WPF 3D helper library - https://www.nuget.org/packages/Ab3d.PowerToys
 * Assimp - Assimp 3D files importer (native library) - 32 and 64-bit dlls available in lib folder
 * Assimp.Net - Managed wrapper for native assimp importer - available in lib folder

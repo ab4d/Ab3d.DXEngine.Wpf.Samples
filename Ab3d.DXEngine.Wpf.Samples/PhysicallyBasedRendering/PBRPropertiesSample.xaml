@@ -43,11 +43,12 @@
         </Viewport3D>
 
         <!-- SkyBoxCamera is synchronized with the Camera1 -->
-        <cameras:TargetPositionCamera Name="SkyBoxCamera" Grid.Column="0"
+        <!-- We use FirstPersonCamera so the camera's position is always at (0, 0, 0) -->
+        <cameras:FirstPersonCamera Name="SkyBoxCamera" Grid.Column="0"
                                       Heading="{Binding ElementName=Camera1, Path=Heading}" 
                                       Attitude="{Binding ElementName=Camera1, Path=Attitude}"
                                       Bank="{Binding ElementName=Camera1, Path=Bank}" 
-                                      Distance="200" TargetPosition="0 0 0" 
+                                      Position="0 0 0" 
                                       ShowCameraLight="Never"
                                       TargetViewport3D="{Binding ElementName=SkyboxViewport}"/>
 

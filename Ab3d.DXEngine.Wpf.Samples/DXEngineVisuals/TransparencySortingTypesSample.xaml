@@ -71,7 +71,7 @@
                 <StackPanel Orientation="Horizontal">
                     <CheckBox Name="NoDepthCheckBox" Content="Prevent writing to depth for transparent objects" Margin="0 10 0 0" 
                               Checked="NoDepthCheckBoxCheckedChanged" Unchecked="NoDepthCheckBoxCheckedChanged"/>
-                    <controls:InfoControl x:Name="NoDepthInfoControl" InfoWidth="400" Margin="5 0 0 0" />
+                    <controls:InfoControl x:Name="NoDepthInfoControl" InfoWidth="400" Margin="5 0 0 0" VerticalAlignment="Center" />
                 </StackPanel>
                 
                 <Button Name="StartStopObjectRotationButton" Content="Stop object rotation" Margin="0 10 0 0" HorizontalAlignment="Left" Padding="8 2" Click="StartStopObjectRotationButton_OnClick" />

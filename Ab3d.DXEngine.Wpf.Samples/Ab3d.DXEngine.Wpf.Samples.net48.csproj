@@ -45,21 +45,25 @@
     <ApplicationIcon>ab4d.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Ab3d.DXEngine, Version=7.2.9484.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
+    <Reference Include="Ab3d.DXEngine, Version=7.3.9851.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Ab3d.DXEngine.7.2.9484\lib\net48\Ab3d.DXEngine.dll</HintPath>
+      <HintPath>..\packages\Ab3d.DXEngine.7.3.9851\lib\net48\Ab3d.DXEngine.dll</HintPath>
     </Reference>
-    <Reference Include="Ab3d.DXEngine.Wpf, Version=7.2.9484.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
+    <Reference Include="Ab3d.DXEngine.Wpf, Version=7.3.9851.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Ab3d.DXEngine.Wpf.7.2.9484\lib\net48\Ab3d.DXEngine.Wpf.dll</HintPath>
+      <HintPath>..\packages\Ab3d.DXEngine.Wpf.7.3.9851\lib\net48\Ab3d.DXEngine.Wpf.dll</HintPath>
     </Reference>
-    <Reference Include="Ab3d.DXEngine.glTF, Version=7.2.9484.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
+    <Reference Include="Ab3d.DXEngine.glTF, Version=7.3.9851.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Ab3d.DXEngine.glTF.7.2.9484\lib\net48\Ab3d.DXEngine.glTF.dll</HintPath>
+      <HintPath>..\packages\Ab3d.DXEngine.glTF.7.3.9851\lib\net48\Ab3d.DXEngine.glTF.dll</HintPath>
     </Reference>
-    <Reference Include="Ab3d.PowerToys, Version=12.0.9484.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
+    <Reference Include="Ab3d.DXEngine.IfcLite, Version=7.3.9851.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Ab3d.PowerToys.12.0.9484\lib\net48\Ab3d.PowerToys.dll</HintPath>
+      <HintPath>..\packages\Ab3d.DXEngine.IfcLite.7.3.9851\lib\net48\Ab3d.DXEngine.IfcLite.dll</HintPath>
+    </Reference>
+    <Reference Include="Ab3d.PowerToys, Version=12.1.9851.2048, Culture=neutral, PublicKeyToken=d45c8e156fba2841, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Ab3d.PowerToys.12.1.9851\lib\net48\Ab3d.PowerToys.dll</HintPath>
     </Reference>
     <Reference Include="AssimpNet">
       <SpecificVersion>False</SpecificVersion>
@@ -140,6 +144,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="DXEngineAdvanced\InstancedMeshNodeSample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DXEngineOther\DXEdgeLinesFactorySample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DXEngineOther\IfcImporterNetFrameworkInfoPage.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -618,6 +630,12 @@
     </Compile>
     <Compile Include="DXEngineAdvanced\MeshNormalEffect.cs" />
     <Compile Include="DXEngineAdvanced\MeshNormalMaterial.cs" />
+    <Compile Include="DXEngineOther\DXEdgeLinesFactorySample.xaml.cs">
+      <DependentUpon>DXEdgeLinesFactorySample.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DXEngineOther\IfcImporterNetFrameworkInfoPage.xaml.cs">
+      <DependentUpon>IfcImporterNetFrameworkInfoPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="DXEngineOther\FastPoint3DTo2DSample.xaml.cs">
       <DependentUpon>FastPoint3DTo2DSample.xaml</DependentUpon>
     </Compile>
@@ -1163,6 +1181,10 @@
     <Resource Include="Resources\animation.png" />
     <Resource Include="Resources\cameras.png" />
     <Resource Include="Resources\lights.png" />
+    <Resource Include="Resources\ifc-importer-sample.png" />
+    <Content Include="Resources\Models\Ifc4_SampleHouse readme.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Models\planetary-gear source.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -1294,6 +1316,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\Models\voyager.gltf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Models\Ifc4_SampleHouse.ifc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Models\planetary-gear.glb">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Include="Resources\Shaders\ShadedPointCloud.gs.txt" />

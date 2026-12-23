@@ -1,0 +1,33 @@
+﻿<Page x:Class="Ab3d.DXEngine.Wpf.Samples.DXEngineOther.IfcImporterNetFrameworkInfoPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:controls="clr-namespace:Ab3d.DXEngine.Wpf.Samples.Controls"
+      Title="Lines3DIntroPage"
+      mc:Ignorable="d" 
+      d:DesignHeight="500" d:DesignWidth="900">
+
+    <Page.Background>
+        <LinearGradientBrush  StartPoint="0,1" EndPoint="0,0">
+            <GradientStop Color="#FCCC" Offset="0"/>
+            <GradientStop Color="#FFFFFFFF" Offset=".5"/>
+        </LinearGradientBrush>
+    </Page.Background>
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+                <controls:TextBlockEx Style="{StaticResource InfoTitle}" Margin="20 30 20 10">IfcImporter sample</controls:TextBlockEx>
+
+                <controls:TextBlockEx Style="{StaticResource InfoContent}" Margin="20 16 0 10">
+                    Ab3d.DXEngine.IfcImporter library is supported only for .Net 8 or greater.\n
+                    Open samples for other .Net framework to see the sample.\n\n
+                    Here is a screenshot of the sample:
+                </controls:TextBlockEx>
+                <Border BorderBrush="Black" BorderThickness="1" Margin="20 0 20 20">
+                    <Image Source="/Resources/ifc-importer-sample.png"></Image>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

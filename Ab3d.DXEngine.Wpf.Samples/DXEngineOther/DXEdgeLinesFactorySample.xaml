@@ -1,0 +1,84 @@
+﻿<Page x:Class="Ab3d.DXEngine.Wpf.Samples.DXEngineOther.DXEdgeLinesFactorySample"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:cameras="clr-namespace:Ab3d.Cameras;assembly=Ab3d.PowerToys"
+      xmlns:ab3d="clr-namespace:Ab3d.Controls;assembly=Ab3d.PowerToys"  
+      xmlns:dxControls="clr-namespace:Ab3d.DirectX.Controls;assembly=Ab3d.DXEngine.Wpf"
+      xmlns:controls="clr-namespace:Ab3d.DXEngine.Wpf.Samples.Controls"
+      mc:Ignorable="d" 
+      Title="TemplatePage"
+      d:DesignHeight="400" d:DesignWidth="800">
+    <Grid Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Name="ViewportBorder" Background="Transparent">
+            <dxControls:DXViewportView Name="MainDXViewportView" PresentationType="DirectXImage" BackgroundColor="Transparent">
+                <Viewport3D Name="MainViewport">
+                </Viewport3D>
+            </dxControls:DXViewportView>
+        </Border>
+
+        <cameras:TargetPositionCamera Name="Camera1" Grid.Row="0" 
+                                      TargetPosition="0 0 0" 
+                                      Heading="50" Attitude="10" Bank="0" 
+                                      Distance="250" 
+                                      ShowCameraLight="Always"
+                                      TargetViewport3D="{Binding ElementName=MainViewport}"/>
+
+        <ab3d:MouseCameraController Name="MouseCameraController1" Grid.Row="0"
+                                    RotateCameraConditions="LeftMouseButtonPressed"
+                                    MoveCameraConditions="LeftMouseButtonPressed, ControlKey"
+                                    ShowRotationCenterMarker="True"
+                                    EventsSourceElement="{Binding ElementName=ViewportBorder}"
+                                    CameraSmoothing="Normal" TargetCamera="{Binding ElementName=Camera1}" />
+
+        <ab3d:CameraAxisPanel Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Bottom" TargetCamera="{Binding ElementName=Camera1}" />
+
+        <Border Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#CCFFFFFF" BorderBrush="Black" BorderThickness="2" >
+            <StackPanel Orientation="Vertical" Margin="5">
+                <CheckBox Name="ShowEdgeLinesCheckBox" Content="Show Edge lines" IsChecked="True" Margin="0 0 0 8" Checked="ShowEdgeLinesCheckBox_OnChecked" Unchecked="ShowEdgeLinesCheckBox_OnChecked"/>
+                <CheckBox Name="ShowModelCheckBox" Content="Show Model" IsChecked="True" Margin="0 0 0 20" Checked="ShowModelCheckBox_OnChecked" Unchecked="ShowModelCheckBox_OnChecked"/>
+
+                <TextBlock Text="{Binding ElementName=EdgeStartAngleSlider, Path=Value, StringFormat=Edge start angle: {0:F0}}" />
+                <Slider Name="EdgeStartAngleSlider" Minimum="0" Maximum="90" Value="25" ValueChanged="EdgeStartAngleSlider_OnValueChanged" />
+
+                <TextBlock Text="{Binding ElementName=LineThicknessSlider, Path=Value, StringFormat=Line thickness: {0:F1}}" Margin="0 10 0 0" />
+                <Slider Name="LineThicknessSlider" Minimum="0.3" Maximum="2" Value="1" ValueChanged="LineThicknessSlider_OnValueChanged" />
+
+                <StackPanel Orientation="Horizontal" Margin="0 20 0 8">
+                    <CheckBox x:Name="CacheIntermediateObjectsCheckBox" Content="CacheIntermediateObjects" IsChecked="True" Margin="0 0 5 0" Checked="OnReloadModelChecked" Unchecked="OnReloadModelChecked" />
+                    <controls:InfoControl x:Name="CacheIntermediateObjectsInfoControl" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+                    <CheckBox x:Name="ProcessDuplicatePositionsCheckBox" Content="ProcessDuplicatePositions" IsChecked="True" Margin="0 0 5 0" Checked="OnReloadModelChecked" Unchecked="OnReloadModelChecked" />
+                    <controls:InfoControl x:Name="ProcessDuplicatePositionsInfoControl" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+                    <CheckBox x:Name="ProcessPartiallyCoveredEdgesCheckBox" Content="ProcessPartiallyCoveredEdges" IsChecked="True" Margin="0 0 5 0" Checked="OnReloadModelChecked" Unchecked="OnReloadModelChecked" />
+                    <controls:InfoControl x:Name="ProcessPartiallyCoveredEdgesInfoControl" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                    <CheckBox Name="AddMeshOuterEdgesCheckBox" Content="AddMeshOuterEdges" IsChecked="True" Margin="0 0 5 0" Checked="OnReloadModelChecked" Unchecked="OnReloadModelChecked" />
+                    <controls:InfoControl x:Name="AddMeshOuterEdgesInfoControl" />
+                </StackPanel>
+                <TextBlock Name="TimeTextBlock" Margin="0 10 0 0" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="0" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5 10 5 5">
+            <TextBlock FontWeight="Bold" FontSize="20" Foreground="#444"
+                       Text="Creating edge lines based on the angle between triangles"/>
+
+            <TextBlock Text="This sample is using DXEdgeLinesFactory that is similar to EdgeLinesFactory from Ab3d.PowerToys, but it is faster because it works with DXEngine meshes.&#x0a;&#x0a;(drag and drop gltf file here)" FontSize="16" Margin="0 5 0 0" TextWrapping="Wrap" IsHitTestVisible="False"/>
+        </StackPanel>
+
+    </Grid>
+</Page>

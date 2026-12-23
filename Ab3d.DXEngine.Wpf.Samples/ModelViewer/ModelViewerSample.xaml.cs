@@ -98,6 +98,9 @@ namespace Ab3d.DXEngine.Wpf.Samples.ModelViewer
             CameraControllerInfo1.AddCustomInfoLine(2, MouseCameraController.MouseAndKeyboardConditions.LeftMouseButtonPressed, "CLICK: Select object");
             CameraControllerInfo1.AddCustomInfoLine(3, MouseCameraController.MouseAndKeyboardConditions.LeftMouseButtonPressed, "DOUBLE CLICK: Zoom to");
 
+            // Set the color of 3D rotation marker to Orange so it is better seen.
+            MouseCameraController1.Customize3DRotationCenterMarker(Colors.Orange, Colors.White);
+
             // Enable DXEngine's transparency sorter
             // This will sort transparent objects so that they are rendered in the correct order - from most distant objects to the closest objects
             MainDXViewportView.IsTransparencySortingEnabled = true;

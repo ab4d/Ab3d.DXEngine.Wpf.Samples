@@ -159,7 +159,7 @@ namespace Ab3d.DirectX.Client.Diagnostics
             if (!isCaptureFrameSupported)
             {
                 CaptureFrameMenuItem.IsEnabled = false;
-                CaptureFrameMenuItem.ToolTip = "Capture frame from runtime is not available.\r\n\r\nCapture is supported on Windows 8.1 and newer operating system,\r\nwith installed Windows SDK and\r\nONLY when the Visual Studio Graphics Debugging is running.";
+                CaptureFrameMenuItem.ToolTip = "Capture frame from runtime is not available.\r\n\r\nCapture is supported only when the application is started\r\nfrom RenderDoc or Visual Studio Graphics Debugger.";
                 CaptureFrameMenuItem.SetValue(ToolTipService.ShowOnDisabledProperty, true);
                 CaptureFrameMenuItem.SetValue(ToolTipService.ShowDurationProperty, 30000);
             }

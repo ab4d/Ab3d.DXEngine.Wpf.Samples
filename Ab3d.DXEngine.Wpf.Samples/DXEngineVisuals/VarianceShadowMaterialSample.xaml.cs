@@ -226,6 +226,19 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
                 sceneNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.MaterialChanged);
         }
         
+        private void ShadowOpacitySlider_OnValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (_shadowDxMaterial == null)
+                return;
+
+            _shadowDxMaterial.ShadowOpacity = (float)ShadowOpacitySlider.Value;
+
+
+            var sceneNode = MainDXViewportView.GetSceneNodeForWpfObject(_shadowPlaneVisual3D);
+            if (sceneNode != null)
+                sceneNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.MaterialChanged);
+        }
+        
         private void DistanceSlider_OnValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             if (_shadowPlaneVisual3D == null)

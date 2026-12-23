@@ -53,7 +53,7 @@
                                       TargetViewport3D="{Binding ElementName=MainViewport}"/>
 
         <ab3d:MouseCameraController Name="MouseCameraController1" Grid.Column="0"
-                                    ShowRotationCenterMarker="True"
+                                    Show3DRotationCenterMarker="True"
                                     ZoomMode="MousePosition" 
                                     RotateAroundMousePosition="True"
                                     RotateCameraConditions="LeftMouseButtonPressed"

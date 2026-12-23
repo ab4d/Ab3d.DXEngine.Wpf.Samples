@@ -169,7 +169,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
                 //
                 // Here this is done with setting the CustomRenderingQueue on the ScreenSpaceLineNode (see ChangeLineMaterial method).
 
-                ChangeLineMaterial(newLineVisual3D, _hiddenLineMaterial, MainDXViewportView.DXScene.OverlayRenderingQueue);
+                ChangeLineMaterial(newLineVisual3D, false, _hiddenLineMaterial, MainDXViewportView.DXScene.OverlayRenderingQueue);
 
                 // We could also call SetDXAttribute and set the CustomRenderingQueue to OverlayRenderingQueue.
                 // This can be done with uncommenting the following line
@@ -195,13 +195,16 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
             }
 
 
-            // Create a new ScreenSpaceLineNode from the data for _screenSpaceLineNode
-            // Set its material to _hiddenLineMaterial and move it to the OverlayRenderingQueue:
-            var hiddenScreenSpaceLineNode = new ScreenSpaceLineNode(_screenSpaceLineNode.Positions, _screenSpaceLineNode.IsLineStrip, _screenSpaceLineNode.IsLineClosed, _hiddenLineMaterial);
-            hiddenScreenSpaceLineNode.CustomRenderingQueue = MainDXViewportView.DXScene.OverlayRenderingQueue;
+            if (_screenSpaceLineNode != null)
+            {
+                // Create a new ScreenSpaceLineNode from the data for _screenSpaceLineNode
+                // Set its material to _hiddenLineMaterial and move it to the OverlayRenderingQueue:
+                var hiddenScreenSpaceLineNode = new ScreenSpaceLineNode(_screenSpaceLineNode.Positions, _screenSpaceLineNode.IsLineStrip, _screenSpaceLineNode.IsLineClosed, _hiddenLineMaterial);
+                hiddenScreenSpaceLineNode.CustomRenderingQueue = MainDXViewportView.DXScene.OverlayRenderingQueue;
 
-            var sceneNodeVisual3D = new SceneNodeVisual3D(hiddenScreenSpaceLineNode);
-            TestObjectsModelVisual3D.Children.Add(sceneNodeVisual3D);
+                var sceneNodeVisual3D = new SceneNodeVisual3D(hiddenScreenSpaceLineNode);
+                TestObjectsModelVisual3D.Children.Add(sceneNodeVisual3D);
+            }
         }
 
         private void ShowOnlyHiddenLines()
@@ -210,7 +213,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
             foreach (var lineVisual3D in allTestLines)
             {
                 // Use _hiddenLineMaterial and put line into OverlayRenderingQueue (see comments in ShowVisibleAndHiddenLines for more info)
-                ChangeLineMaterial(lineVisual3D, _hiddenLineMaterial, MainDXViewportView.DXScene.OverlayRenderingQueue);
+                ChangeLineMaterial(lineVisual3D, false, _hiddenLineMaterial, MainDXViewportView.DXScene.OverlayRenderingQueue);
 
                 // We could also call SetDXAttribute and set the CustomRenderingQueue to OverlayRenderingQueue.
                 //lineVisual3D.SetDXAttribute(DXAttributeType.CustomRenderingQueue, MainDXViewportView.DXScene.OverlayRenderingQueue);
@@ -227,11 +230,14 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
             }
 
 
-            // Change LineMaterial to _hiddenLineMaterial and move it to the OverlayRenderingQueue
-            _screenSpaceLineNode.LineMaterial = _hiddenLineMaterial;
-            _screenSpaceLineNode.CustomRenderingQueue = MainDXViewportView.DXScene.OverlayRenderingQueue;
+            if (_screenSpaceLineNode != null)
+            {
+                // Change LineMaterial to _hiddenLineMaterial and move it to the OverlayRenderingQueue
+                _screenSpaceLineNode.LineMaterial = _hiddenLineMaterial;
+                _screenSpaceLineNode.CustomRenderingQueue = MainDXViewportView.DXScene.OverlayRenderingQueue;
 
-            _screenSpaceLineNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.MaterialChanged | SceneNode.SceneNodeDirtyFlags.RenderingQueueChanged);
+                _screenSpaceLineNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.MaterialChanged | SceneNode.SceneNodeDirtyFlags.RenderingQueueChanged);
+            }
         }
 
         private void ShowAlwaysVisibleLinesWithDXAttribute()
@@ -362,7 +368,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
             _dxLineMaterial.ReadZBuffer = true;
 
             var objectMaterial = new DiffuseMaterial(Brushes.Silver);
-            
+
             // Uncomment to test with using transparent objects
             //objectMaterial = new DiffuseMaterial(new SolidColorBrush(Colors.Silver) { Opacity = 0.95f });
 
@@ -537,7 +543,7 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
             TestObjectsModelVisual3D.Children.Add(modelVisual3D);
         }
 
-        #endregion
+#endregion
 
         #region Helper methods
 
@@ -650,39 +656,72 @@ namespace Ab3d.DXEngine.Wpf.Samples.DXEngineVisuals
             }
         }
 
-        private void ChangeLineMaterial(BaseLineVisual3D visual3D, ILineMaterial newDXMaterial, RenderingQueue customRenderingQueue = null)
+        private void ChangeLineMaterial(BaseLineVisual3D visual3D, bool isLineAlreadyRendered, ILineMaterial newDXMaterial, RenderingQueue customRenderingQueue = null)
         {
-            // First get the DXEngine's SceneNode that was created from WPF's Visual3D
-            var sceneNode = GetSceneNodeForWpfObject(visual3D);
+            // The easiest way to make a line a hidden line, is to set the IsHiddenLine DXAttribute to true (see the last if in this method).
+            // This DXAttribute must be set before the line is rendered for the first time.
+            // If you want to change the IsHiddenLine value after the line was already rendered,
+            // use the GetSceneNodeForWpfObject and change the properties in the ScreenSpaceLineNode.
 
-            // Otherwise we need to get the ScreenSpaceLineNode.
-            var screenSpaceLineNode = sceneNode as ScreenSpaceLineNode;
-
-            if (screenSpaceLineNode == null)
+            if (isLineAlreadyRendered)
             {
-                // ScreenSpaceLineNode is usually created as a child node of a WpfModelVisual3DNode:
-                // WpfModelVisual3DNode is created for LineArcVisual3D (because it is derived from BaseLineVisual3D and that is derived from ModelVisual3D)
-                if (sceneNode != null && sceneNode.ChildNodesCount == 1)
-                    screenSpaceLineNode = sceneNode.ChildNodes[0] as ScreenSpaceLineNode;
+                // The following code shows how to change the LineMaterial after the line was already rendered.
+
+                // First get the DXEngine's SceneNode that was created from WPF's Visual3D
+                var sceneNode = GetSceneNodeForWpfObject(visual3D);
+
+                // Otherwise we need to get the ScreenSpaceLineNode.
+                var screenSpaceLineNode = sceneNode as ScreenSpaceLineNode;
+
+                if (screenSpaceLineNode == null)
+                {
+                    // ScreenSpaceLineNode is usually created as a child node of a WpfModelVisual3DNode:
+                    // WpfModelVisual3DNode is created for LineArcVisual3D (because it is derived from BaseLineVisual3D and that is derived from ModelVisual3D)
+                    if (sceneNode != null && sceneNode.ChildNodesCount == 1)
+                        screenSpaceLineNode = sceneNode.ChildNodes[0] as ScreenSpaceLineNode;
+                }
+
+                if (screenSpaceLineNode == null)
+                {
+                    isLineAlreadyRendered = false; // If we cannot get the ScreenSpaceLineNode, then line was not rendered yet - we will set the DXAttribute on the WPF object
+                }
+                else
+                {
+                    // Once we have the ScreenSpaceLineNode, we can get the used LineMaterial that has ReadZBuffer
+                    screenSpaceLineNode.LineMaterial = newDXMaterial;
+
+                    // IMPORTANT:
+                    // When we manually change the properties of materials or SceneNodes,
+                    // we also need to notify the changed SceneNode about the change.
+                    // Without this the DXEngine will not re-render the scene because it will think that there is no change.
+                    screenSpaceLineNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.MaterialChanged);
+
+
+                    if (customRenderingQueue != null)
+                    {
+                        screenSpaceLineNode.CustomRenderingQueue = customRenderingQueue;
+                        screenSpaceLineNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.RenderingQueueChanged);
+                    }
+                }
             }
-
-            if (screenSpaceLineNode != null)
+            
+            if (!isLineAlreadyRendered)
             {
-                // Once we have the ScreenSpaceLineNode, we can get the used LineMaterial that has ReadZBuffer
-                screenSpaceLineNode.LineMaterial = newDXMaterial;
+                visual3D.SetDXAttribute(DXAttributeType.IsHiddenLine, true);
 
-                // IMPORTANT:
-                // When we manually change the properties of materials or SceneNodes,
-                // we also need to notify the changed SceneNode about the change.
-                // Without this the DXEngine will not re-render the scene because it will think that there is no change.
-                screenSpaceLineNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.MaterialChanged);
+                // We also need to update the LineThickness
+                if (newDXMaterial != null)
+                    visual3D.LineThickness = newDXMaterial.LineThickness;
 
+                if (newDXMaterial is ILinePattern linePattern && linePattern.LinePattern != Ab3d.DirectX.Effects.ThickLineEffect.NoPatternLinePattern)
+                {
+                    visual3D.SetDXAttribute(DXAttributeType.LinePattern, linePattern.LinePattern);
+                    visual3D.SetDXAttribute(DXAttributeType.LinePatternOffset, linePattern.LinePatternOffset);
+                    visual3D.SetDXAttribute(DXAttributeType.LinePatternScale, linePattern.LinePatternScale);
+                }
 
                 if (customRenderingQueue != null)
-                {
-                    screenSpaceLineNode.CustomRenderingQueue = customRenderingQueue;
-                    screenSpaceLineNode.NotifySceneNodeChange(SceneNode.SceneNodeDirtyFlags.RenderingQueueChanged);
-                }
+                    visual3D.SetDXAttribute(DXAttributeType.CustomRenderingQueue, customRenderingQueue);
             }
         }
 
