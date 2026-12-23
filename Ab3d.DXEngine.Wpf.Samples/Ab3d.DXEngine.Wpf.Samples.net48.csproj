@@ -431,6 +431,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="PowerToysOther\CustomRotationMarkerSample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="PowerToys\ContourLinesSample.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -840,6 +844,9 @@
     </Compile>
     <Compile Include="Other\CadImporterSample.xaml.cs">
       <DependentUpon>CadImporterSample.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PowerToysOther\CustomRotationMarkerSample.xaml.cs">
+      <DependentUpon>CustomRotationMarkerSample.xaml</DependentUpon>
     </Compile>
     <Compile Include="PowerToys\ContourLinesSample.xaml.cs">
       <DependentUpon>ContourLinesSample.xaml</DependentUpon>
